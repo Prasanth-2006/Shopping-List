@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Container */
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-weight: 300;
+            margin-left: 10px;
+        }
+
+        /* Inputs */
+        .form-input {
+            width: 100%;
+            font-size: 18px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-input-filter {
+            width: 100%;
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            background: transparent;
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background-color: #444;
+        }
+
+        .btn-clear {
+            width: 90%;
+            margin: 20px auto 0;
+            display: block;
+            font-size: 16px;
+            background-color: transparent;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .btn-clear:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Items container (centered) */
+        .items {
+            margin-top: 20px;
+            width: 100%;
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center items */
+        }
+
+        /* Single item */
+        .items li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            width: 85%; /* NOT full width */
+            padding: 12px 15px;
+            margin-bottom: 12px;
+
+            background: #f8f8f8;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Remove button */
+        .remove-item {
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: rgb(228, 70, 70);
+        }
+
+        .remove-item:hover {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <img src="note.png" alt="notes image" />
+            <h1>Shopping List</h1>
+        </header>
+
+        <!-- Add Item Form -->
+        <form id="item-form">
+            <input type="text" id="item-input" class="form-input" placeholder="Enter Item">
+            <button type="submit" class="btn">
+                <i class="fa-solid fa-plus"></i> Add Item
+            </button>
+        </form>
+
+        <!-- Filter -->
+        <input type="text" id="filter" class="form-input-filter" placeholder="Filter Items">
+
+        <!-- Items List -->
+        <ul id="item-list" class="items"></ul>
+
+
+        <!-- Clear All -->
+        <button id="clear" class="btn-clear">Clear All</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
